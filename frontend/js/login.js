@@ -40,7 +40,7 @@ loginForm.addEventListener('submit', async (event) => {
 
   // Login API
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+    const response = await fetch(`${API_BASE_URL}/login`, {
       method: 'POST',
 
       headers: {
@@ -66,6 +66,8 @@ loginForm.addEventListener('submit', async (event) => {
       localStorage.setItem('access_token', data.access_token);
 
       localStorage.setItem('user_role', data.role);
+
+      localStorage.setItem('user', JSON.stringify(data.user));
 
       // Redirect by role
       setTimeout(() => {

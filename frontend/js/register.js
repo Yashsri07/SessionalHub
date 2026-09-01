@@ -36,7 +36,7 @@ usernameInput.addEventListener('input', async () => {
   usernameMessage.classList.add('field-info');
 
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/check-username/${username}`);
+    const response = await fetch(`${API_BASE_URL}/check-username/${username}`);
 
     const data = await response.json();
 
@@ -110,7 +110,7 @@ registerForm.addEventListener('submit', async (event) => {
 
   // Register API
   try {
-    const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+    const response = await fetch(`${API_BASE_URL}/register`, {
       method: 'POST',
 
       headers: {
@@ -139,12 +139,12 @@ registerForm.addEventListener('submit', async (event) => {
         window.location.href = 'login.html';
       }, 1500);
     } else {
-      formMessage.textContent = data.detail || 'Registration failed';
+      formMessage.textContent = data.detail || data.message || 'Registration failed';
 
       formMessage.className = 'form-message field-error';
     }
   } catch (error) {
-    formMessage.textContent = 'Server connection failed';
+    formMessage.textContent = error.message || 'Server connection failed';
 
     formMessage.className = 'form-message field-error';
   }
