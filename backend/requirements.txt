@@ -7,8 +7,4 @@ python-multipart
 sqlalchemy
 passlib[bcrypt]
 python-jose
-<<<<<<< HEAD
 python-dotenv
-=======
-python-dotenv
->>>>>>> a0df67ef383630166feb24ce58a4f467489d94b7

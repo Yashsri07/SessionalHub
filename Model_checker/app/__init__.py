@@ -1,0 +1,1 @@
+"""PaperCheck AI application package."""

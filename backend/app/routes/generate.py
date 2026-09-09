@@ -36,7 +36,7 @@ def get_subjects():
             {
                 "name": "Operating Systems",
                 "code": "BCS401",
-                "units": 4,
+                "units": 5,
                 "enabled": True
             },
             {
